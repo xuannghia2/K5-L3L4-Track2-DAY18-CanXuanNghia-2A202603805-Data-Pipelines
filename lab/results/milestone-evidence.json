@@ -1,0 +1,139 @@
+{
+  "environment": {
+    "python": "3.12.16 (main, Nov 24 2026, 16:59:49) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pytest": "8.4.2"
+  },
+  "m1": {
+    "batch_shipment_ids": [
+      "LX-1001",
+      "LX-1002",
+      "LX-1003",
+      "LX-1004",
+      "LX-1005",
+      "LX-1006",
+      "LX-1007",
+      "LX-1008",
+      "LX-HOP-001"
+    ],
+    "batch_saw_delete": false,
+    "batch_saw_intermediate_failed": false,
+    "cdc_delete_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": {
+          "op": "d",
+          "lsn": 14,
+          "ts_ms": 1764657900004,
+          "before": {
+            "cod_amount_vnd": 1500000,
+            "depot_id": "HN-CG",
+            "shipment_id": "LX-DEL-001",
+            "status": "CREATED",
+            "updated_at_ms": 1764657900000
+          },
+          "after": null,
+          "source": {
+            "db": "logix_ops",
+            "table": "cod_shipments"
+          }
+        }
+      }
+    ],
+    "tombstone_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": null
+      }
+    ],
+    "cdc_hop_statuses": [
+      "CREATED",
+      "IN_TRANSIT",
+      "DELIVERY_FAILED",
+      "COD_COLLECTED"
+    ]
+  },
+  "m2": {
+    "commit_order_count": 1,
+    "commit_outbox_count": 1,
+    "routing": {
+      "topic": "logix.outbox.event.Shipment",
+      "partition": 3,
+      "offset": 0,
+      "key": "LX-EVIDENCE-1",
+      "value": {
+        "cod_amount_vnd": 620000,
+        "depot_id": "HN-CG",
+        "shipment_id": "LX-EVIDENCE-1",
+        "status": "CREATED",
+        "updated_at_ms": 1764665100000
+      },
+      "headers": {
+        "event_id": "evt-evidence-1",
+        "event_type": "ShipmentCreated"
+      }
+    },
+    "injected_failure": "Simulated failure between shipment and outbox writes",
+    "rollback_order_count": 0,
+    "rollback_outbox_count": 0,
+    "rollback_wal_lsn": 0
+  },
+  "m3": {
+    "golden_count": 5,
+    "golden_total_cod_vnd": 2650000,
+    "golden_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+    "merge_count": 5,
+    "merge_total_cod_vnd": 2650000,
+    "merge_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+    "append_baseline_count": 12,
+    "append_baseline_total_cod_vnd": 7850000,
+    "append_baseline_sha256": "36500a95a427a657bf933683aac3d732066c0058c726718eccfc95d3eb9b17a9",
+    "append_count": 16,
+    "append_total_cod_vnd": 10900000,
+    "append_sha256": "dee53df504e0ee3aac0a9cf1693b59cbd8e6546148a0b3c4fa2dfb324e94b65b",
+    "merge_matches_golden": true,
+    "append_corrupted": true,
+    "replay_extra_rows": 4
+  },
+  "m4": {
+    "lag_while_paused_bytes": 50918,
+    "alert_triggered": true,
+    "lag_after_heartbeat_bytes": 0,
+    "retained_wal_after_drop_bytes": 0
+  },
+  "m5": {
+    "v1_baseline": {
+      "compatible": true,
+      "registered_version": 1,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "v2_additive_with_default": {
+      "compatible": true,
+      "registered_version": 2,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "v3_breaking_required_no_default": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "customs_clearance_code"
+      ],
+      "reasons": [
+        "customs_clearance_code: new required field has no default"
+      ]
+    },
+    "v4_breaking_type_change": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "cod_amount_vnd"
+      ],
+      "reasons": [
+        "cod_amount_vnd: type changed from int to string"
+      ]
+    },
+    "accepted_version_count": 2
+  }
+}
