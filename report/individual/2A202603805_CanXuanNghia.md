@@ -6,7 +6,7 @@
 * **MSSV:** 2A202603805
 * **Lớp:** K5-L3L4-Track2
 * **Repo bài nộp:** `K5-L3L4-Track2-DAY18-CanXuanNghia-2A202603805-Data-Pipelines`
-* **Commit gần nhất hiện có trong repo:** `b1e3fa635541fa8e41706d6fe0d62729cf2d3843` (*Store test logs as UTF-8 for GitHub display*) — *(lưu ý: cập nhật lại hash commit mới nhất sau khi commit file báo cáo này)*
+* **Commit gần nhất hiện có trong repo:** `ef8a8b5`
 * **Môi trường thực tế:** Python `3.12.16` (CPython Windows x86_64), hệ điều hành Windows, `pytest==8.4.2`
 
 ---
